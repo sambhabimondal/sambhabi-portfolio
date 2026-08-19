@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  @apply bg-ink text-paper;
+}
+
+::selection {
+  background: #3EB489;
+  color: #0D1117;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B93A1;
+  border-radius: 999px;
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 2px solid #3EB489;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.eyebrow {
+  @apply font-mono text-xs tracking-widest uppercase text-emerald-dim dark:text-emerald;
+}
+
+.section-line {
+  @apply border-t border-paper-line dark:border-ink-line;
+}
+
+.card-surface {
+  @apply bg-paper-soft dark:bg-ink-soft border border-paper-line dark:border-ink-line shadow-card dark:shadow-card-dark;
+}
